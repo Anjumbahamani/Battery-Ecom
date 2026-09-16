@@ -9,30 +9,41 @@ const LeadCaptureModal = ({ onClose }) => {
   const [error, setError] = useState("");
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!form.name.trim() || !form.contact_number.trim()) {
-      setError("Please fill in all fields.");
-      return;
-    }
-    setLoading(true);
-    setError("");
-    try {
-      const res = await fetch(`${BASE_URL}/api/leads/`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-      if (!res.ok) throw new Error("Failed to submit");
-      // Mark as submitted so it doesn't show again this session
-      sessionStorage.setItem("lead_captured", "true");
-      onClose();
-    } catch (err) {
-      setError("Something went wrong. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  };
+  e.preventDefault();
 
+  if (!form.name.trim() || !form.contact_number.trim()) {
+    setError("Please fill in all fields.");
+    return;
+  }
+
+  // Phone number validation
+  const phoneRegex = /^[6-9]\d{9}$/;
+
+  if (!phoneRegex.test(form.contact_number)) {
+    setError("Please enter a valid 10-digit mobile number.");
+    return;
+  }
+
+  setLoading(true);
+  setError("");
+
+  try {
+    const res = await fetch(`${BASE_URL}/api/leads/`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(form),
+    });
+
+    if (!res.ok) throw new Error("Failed to submit");
+
+    sessionStorage.setItem("lead_captured", "true");
+    onClose();
+  } catch (err) {
+    setError("Something went wrong. Please try again.");
+  } finally {
+    setLoading(false);
+  }
+};
   return (
     <div className="fixed inset-0 z-[999] flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
@@ -65,13 +76,20 @@ const LeadCaptureModal = ({ onClose }) => {
             <div>
               <label className="text-sm font-medium text-gray-700">Phone Number</label>
               <input
-                type="tel"
-                placeholder="Enter your phone number"
-                value={form.contact_number}
-                onChange={(e) => setForm({ ...form, contact_number: e.target.value })}
-                className="w-full border rounded-lg px-4 py-2.5 mt-1 focus:outline-none focus:ring-2 focus:ring-red-400 text-sm"
-                required
-              />
+  type="tel"
+  placeholder="Enter your phone number"
+  value={form.contact_number}
+  onChange={(e) => {
+    const value = e.target.value.replace(/\D/g, "");
+    if (value.length <= 10) {
+      setForm({ ...form, contact_number: value });
+    }
+  }}
+  maxLength={10}
+  pattern="[6-9]{1}[0-9]{9}"
+  className="w-full border rounded-lg px-4 py-2.5 mt-1 focus:outline-none focus:ring-2 focus:ring-red-400 text-sm"
+  required
+/>
             </div>
 
             {error && <p className="text-red-500 text-sm">{error}</p>}

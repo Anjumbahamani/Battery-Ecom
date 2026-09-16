@@ -1,7 +1,15 @@
 import React from "react";
-import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
+// import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
 import { Link } from "react-router-dom";
-
+import {
+  FaPhoneAlt,
+  FaEnvelope,
+  FaMapMarkerAlt,
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaYoutube,
+} from "react-icons/fa";
 const Footer = () => {
   return (
     <footer className="bg-gray-900 text-gray-300 pt-14 pb-6">
@@ -79,6 +87,48 @@ const Footer = () => {
                 <FaMapMarkerAlt className="text-red-500 mt-1" />
                Flat No 204 2nd Floor Safa Residency Veerbhadra Nagar Belagavi 590016.
               </p>
+              {/* SOCIAL LINKS */}
+<div className="mt-5">
+  <h6 className="text-white font-medium mb-3">Follow Us</h6>
+
+  <div className="flex gap-3">
+    <a
+      href="https://facebook.com"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-full hover:bg-blue-600 transition"
+    >
+      <FaFacebookF />
+    </a>
+
+    <a
+      href="https://instagram.com"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-full hover:bg-pink-600 transition"
+    >
+      <FaInstagram />
+    </a>
+
+    <a
+      href="https://linkedin.com"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-full hover:bg-blue-700 transition"
+    >
+      <FaLinkedinIn />
+    </a>
+
+    <a
+      href="https://youtube.com"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-full hover:bg-red-600 transition"
+    >
+      <FaYoutube />
+    </a>
+  </div>
+</div>
             </div>
           </div>
 

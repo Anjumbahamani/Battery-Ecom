@@ -93,7 +93,7 @@ const TopBrands = () => {
               <img
                 src={logo}
                 alt="brand"
-                className="h-24 object-contain"
+                className="h-36 object-contain"
               />
             </div>
           ))}
