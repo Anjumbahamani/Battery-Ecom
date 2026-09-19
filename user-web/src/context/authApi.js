@@ -178,6 +178,21 @@ export const deleteCartItem = async (itemId) => {
   if (!response.ok) throw new Error("Failed to delete item");
   return true;
 };
+export const updateCartItem = async (id, quantity) => {
+  const res = await fetch(`${BASE_URL}/api/cart/items/${id}/`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+    },
+    body: JSON.stringify({ quantity }),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.detail || "Failed to update quantity");
+  }
+  return res.json();
+};
 
 // APPLY COUPON
 export const applyCoupon = async (code) => {
@@ -443,6 +458,12 @@ export const getProductTypes = async () => {
   // Returns list of {id, name, slug} directly — no pagination
   return Array.isArray(result) ? result : Object.values(result);
 };
+export const getFuelTypes = async () => {
+  const response = await fetch(`${BASE_URL}/api/products/fuel_types/`);
+  const result = await response.json();
+  if (!response.ok) throw new Error("Failed to fetch fuel types");
+  return Array.isArray(result) ? result : result.results || [];
+};
 
 export const getBrands = async () => {
   const response = await fetch(`${BASE_URL}/api/products/brands/`);
@@ -466,10 +487,10 @@ export const getCities = async (stateId) => {
   return Array.isArray(result) ? result : result.results || [];
 };
  
-export const filterProducts = async ({ product_type, make_id, model_id, brand_id, state_id, city_id }) => {
+export const filterProducts = async ({ product_type, fuel_type, make_id, model_id, brand_id, state_id, city_id }) => {
   const params = new URLSearchParams(
     Object.fromEntries(
-      Object.entries({ product_type, make_id, model_id, brand_id, state_id, city_id }).filter(([, v]) => v)
+      Object.entries({ product_type, fuel_type, make_id, model_id, brand_id, state_id, city_id }).filter(([, v]) => v)
     )
   ).toString();
   const response = await fetch(`${BASE_URL}/api/products/filter/?${params}`);

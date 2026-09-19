@@ -90,6 +90,9 @@
 // };
 
 // export default ShopByCategory;
+
+
+
 import React from "react";
 import {
   FaCar, FaTruck, FaBus, FaBatteryFull, FaChargingStation,
@@ -114,7 +117,6 @@ const ShopByCategory = () => {
   return (
     <section className="py-12 md:py-16 bg-gray-50">
 
-      {/* Header */}
       <div className="text-center mb-8 md:mb-12 px-4">
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold">
           SHOP BY <span className="text-red-600">CATEGORY</span>
@@ -124,17 +126,14 @@ const ShopByCategory = () => {
         </p>
       </div>
 
-      {/* Mobile & Tablet: grid wrap | Desktop: single scrollable row */}
       <div className="w-full px-4 md:px-6">
 
-        {/* Mobile grid (up to md) */}
         <div className="grid grid-cols-4 gap-4 md:hidden">
           {categories.map((category) => (
             <CategoryItem key={category.id} category={category} />
           ))}
         </div>
 
-        {/* Desktop: single row, centered, scrollable if needed */}
         <div className="hidden md:flex gap-4 lg:gap-6 justify-center flex-wrap lg:flex-nowrap lg:overflow-x-auto">
           {categories.map((category) => (
             <CategoryItem key={category.id} category={category} />
@@ -147,9 +146,30 @@ const ShopByCategory = () => {
 };
 
 const CategoryItem = ({ category }) => (
-  <div className="group flex flex-col items-center gap-2 cursor-pointer w-20 md:w-24 lg:w-28">
-    <div className="text-3xl md:text-4xl lg:text-5xl text-red-600 p-3 md:p-4 rounded-full group-hover:bg-red-500 group-hover:text-white transition duration-300">
-      {category.icon}
+  <div className="group flex flex-col items-center gap-2 cursor-pointer w-24 md:w-24 lg:w-28">
+    <div className="relative w-20 h-20 md:w-16 md:h-16 lg:w-20 lg:h-20 rounded-full overflow-hidden bg-white group-hover:bg-red-500 transition-colors duration-300">
+
+      {/* Grey icon — starts centered, slides DOWN and out on hover */}
+      <span
+        className="absolute inset-0 flex items-center justify-center
+                   text-3xl md:text-4xl lg:text-5xl text-red-600
+                   transition-transform duration-300 ease-in-out
+                   group-hover:translate-y-full"
+      >
+        {category.icon}
+      </span>
+
+      {/* White icon — starts above, slides DOWN into place on hover */}
+      <span
+        className="absolute inset-0 flex items-center justify-center
+                   text-3xl md:text-4xl lg:text-5xl text-white
+                   -translate-y-full
+                   transition-transform duration-300 ease-in-out
+                   group-hover:translate-y-0"
+      >
+        {category.icon}
+      </span>
+
     </div>
     <p className="text-xs md:text-sm font-semibold text-gray-700 text-center leading-tight">
       {category.name}
@@ -158,90 +178,3 @@ const CategoryItem = ({ category }) => (
 );
 
 export default ShopByCategory;
-
-// import React from "react";
-// import {
-//   FaCar,
-//   FaTruck,
-//   FaBus,
-//   FaBatteryFull,
-//   FaChargingStation,
-//   FaIndustry,
-//   FaTools,
-//   FaBolt,
-// } from "react-icons/fa";
-
-// import {
-//   GiElectric,
-//   GiPowerGenerator,
-//   GiForklift,
-//   GiMiningHelmet,
-// } from "react-icons/gi";
-
-// const categories = [
-//   { id: 1, name: "Car Battery", icon: <FaCar /> },
-//   { id: 2, name: "Inverter Battery", icon: <FaBolt /> },
-//   { id: 3, name: "Inverters", icon: <FaChargingStation /> },
-//   { id: 4, name: "UPS Batteries", icon: <FaBatteryFull /> },
-//   { id: 5, name: "Golf Cart Batteries", icon: <FaBus /> },
-//   { id: 6, name: "Floor Cleaning Batteries", icon: <FaTools /> },
-//   { id: 7, name: "Deep Cycle Batteries", icon: <GiElectric /> },
-//   { id: 8, name: "Scissor Lift Batteries", icon: <GiForklift /> },
-//   { id: 9, name: "Truck Batteries", icon: <FaTruck /> },
-//   { id: 10, name: "Industrial Batteries", icon: <FaIndustry /> },
-//   { id: 11, name: "Generator Batteries", icon: <GiPowerGenerator /> },
-//   { id: 12, name: "Mining Equipment Batteries", icon: <GiMiningHelmet /> },
-// ];
-
-// const ShopByCategory = () => {
-//   return (
-//     <section className="py-12 bg-white">
-
-//       {/* Header */}
-//       <div className="text-center mb-10 px-4">
-//         <h2 className="text-3xl md:text-4xl font-bold">
-//           SHOP BY <span className="text-red-600">CATEGORY</span>
-//         </h2>
-//         <p className="text-gray-600 mt-3">
-//           Explore all battery categories across India
-//         </p>
-//       </div>
-
-//       {/* GRID (FIXED ALIGNMENT) */}
-//       <div className="w-full px-4">
-//         <div className="
-//           grid
-//           grid-cols-3
-//           sm:grid-cols-4
-//           md:grid-cols-6
-//           lg:grid-cols-8
-//           xl:grid-cols-12
-//           gap-6
-//           text-center
-//         ">
-
-//           {categories.map((category) => (
-//             <div
-//               key={category.id}
-//               className="flex flex-col items-center group cursor-pointer"
-//             >
-//               {/* ICON */}
-//               <div className="text-3xl text-red-600 mb-2 group-hover:scale-110 transition">
-//                 {category.icon}
-//               </div>
-
-//               {/* TEXT */}
-//               <p className="text-xs sm:text-sm text-gray-700 group-hover:text-red-600">
-//                 {category.name}
-//               </p>
-//             </div>
-//           ))}
-
-//         </div>
-//       </div>
-
-//     </section>
-//   );
-// };
-
-// export default ShopByCategory;
