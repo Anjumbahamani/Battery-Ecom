@@ -14,10 +14,19 @@ const brands = [
 ];
 
 const categories = [
-  { id: 1, name: "Car" },
-  { id: 2, name: "2-Wheeler" },
-  { id: 3, name: "Inverter" },
-  { id: 4, name: "UPS" },
+  { id: 1, name: "Car & SUV Batteries" },
+  { id: 2, name: "Two-Wheeler (Bike & Scooter) Batteries" },
+  { id: 3, name: "Inverter & Home UPS Batteries" },
+  { id: 4, name: "Inverter + Battery Combos" },
+  { id: 5, name: "Three-Wheeler (Auto & Rickshaw) Batteries" },
+  { id: 6, name: "Commercial Vehicle Batteries (Truck, Bus, Auto)" },
+  { id: 7, name: "Tractor & Agriculture Batteries" },
+  { id: 8, name: "Electric Vehicle (EV & E-Rickshaw) Batteries" },
+  { id: 9, name: "Solar Batteries (Tubular & Lithium)" },
+  { id: 10, name: "Computer UPS & SMF Batteries" },
+  { id: 11, name: "Generator (Genset) Batteries" },
+  { id: 12, name: "Industrial Batteries" },
+  { id: 13, name: "Battery Chargers & Accessories" },
 ];
 
 const Products = () => {

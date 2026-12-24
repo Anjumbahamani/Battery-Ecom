@@ -58,7 +58,7 @@ const CarBatteryByMake = () => {
 
         {/* Header */}
         <h2 className="text-2xl text-center md:text-3xl font-bold text-black mb-6 border-b pb-3">
-          SHOP FOR CAR <span className="text-red-500"> BATTERIES </span> BY MAKE
+          SHOP FOR CAR <span className="text-primary"> BATTERIES </span> BY MAKE
         </h2>
 
         {/* Marquee */}

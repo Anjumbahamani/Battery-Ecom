@@ -135,7 +135,7 @@ const CityChecker = () => {
   };
 
   return (
-    <section className="w-full bg-gradient-to-r from-red-600 to-red-700 text-white py-20">
+    <section className="w-full bg-navy text-white py-20">
 
       {popup.show && (
         <PopupModal
@@ -153,7 +153,7 @@ const CityChecker = () => {
         <div className="flex w-full md:w-auto gap-3">
           <div>
             <h2 className="text-xl md:text-2xl font-bold">Check Service Availability</h2>
-            <p className="text-red-100 text-sm">Fast delivery & installation across India</p>
+            <p className="text-orange-100 text-sm">Fast delivery & installation across India</p>
 
             <div className="flex items-center bg-white rounded-lg px-3 py-2 w-full md:w-72 mt-4">
               <MapPin className="text-gray-500 mr-2" size={16} />
@@ -169,7 +169,7 @@ const CityChecker = () => {
             <button
               onClick={handleCheck}
               disabled={loading}
-              className="bg-black px-5 py-2 mt-3 rounded-lg text-sm font-semibold hover:bg-red-500 transition"
+              className="bg-primary px-5 py-2 mt-3 rounded-lg text-sm font-semibold hover:bg-primaryDark transition"
             >
               {loading ? "Checking..." : "Check"}
             </button>

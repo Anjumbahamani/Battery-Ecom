@@ -70,7 +70,7 @@ const Home = () => {
       <Navbar />
 
       {/* FEATURES STRIP */}
-      <div className="border-t border-borderLight bg-red-600">
+      <div className="border-t border-navyDark/20 bg-navy">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8 py-2 sm:py-3">
           <div className="flex flex-wrap justify-between gap-2 sm:gap-3">
             {/* Box 1 */}
@@ -153,7 +153,7 @@ const Home = () => {
                 Choose from a wide range of batteries with best prices.
               </p>
 
-              <button className="bg-red-600 px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-semibold hover:bg-red-700 transition text-sm sm:text-base">
+              <button className="bg-primary px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-semibold hover:bg-primaryDark transition text-sm sm:text-base shadow-lg">
                 Find Battery
               </button>
             </div>

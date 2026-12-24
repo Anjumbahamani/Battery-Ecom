@@ -64,7 +64,7 @@ import { Phone } from "lucide-react";
 
 const TopBar = () => {
   return (
-    <div className="bg-gradient-to-r from-red-600 to-red-500 text-white text-sm shadow-md">
+    <div className="bg-navy text-white text-sm shadow-md">
       <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8 flex items-center justify-between py-2 gap-2">
 
         {/* 📞 Left */}
@@ -72,27 +72,27 @@ const TopBar = () => {
           <Phone size={16} className="animate-pulse flex-shrink-0" />
           <span className="hidden sm:inline truncate">
             Want to Order or Have any Query? Call{" "}
-            <strong className="text-yellow-300">
+            <strong className="text-electricYellow">
               +91 9483808080 / 9731140727
             </strong>
           </span>
           {/* Mobile: show number only */}
           <span className="sm:hidden text-xs">
-            <strong className="text-yellow-300">+91 9483808080</strong>
+            <strong className="text-electricYellow">+91 9483808080</strong>
           </span>
         </div>
 
         {/* 👉 Right Links */}
         <div className="flex items-center gap-3 sm:gap-4 lg:gap-6 font-medium flex-shrink-0">
           {/* Hide nav links on mobile, show from md up */}
-          <a href="/" className="hidden md:inline hover:text-yellow-300 transition whitespace-nowrap">Home</a>
-          <a href="/aboutus" className="hidden md:inline hover:text-yellow-300 transition whitespace-nowrap">About</a>
-          <a href="/aboutus" className="hidden md:inline hover:text-yellow-300 transition whitespace-nowrap">Service Area</a>
-          <a href="/product" className="hidden md:inline hover:text-yellow-300 transition whitespace-nowrap">Products</a>
+          <a href="/" className="hidden md:inline hover:text-electricYellow transition whitespace-nowrap">Home</a>
+          <a href="/aboutus" className="hidden md:inline hover:text-electricYellow transition whitespace-nowrap">About</a>
+          <a href="/aboutus" className="hidden md:inline hover:text-electricYellow transition whitespace-nowrap">Service Area</a>
+          <a href="/product" className="hidden md:inline hover:text-electricYellow transition whitespace-nowrap">Products</a>
 
           <a
             href="https://seller.batteriesbazaar.com/"
-            className="bg-yellow-400 text-black px-2.5 sm:px-3 py-1 rounded-md font-semibold hover:bg-yellow-300 transition shadow whitespace-nowrap text-xs sm:text-sm"
+            className="bg-electricYellow text-navyDark px-2.5 sm:px-3 py-1 rounded-md font-semibold hover:bg-yellow-300 transition shadow whitespace-nowrap text-xs sm:text-sm"
           >
             🏪 Sell Now
           </a>

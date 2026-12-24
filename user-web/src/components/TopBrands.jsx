@@ -68,7 +68,7 @@ const TopBrands = () => {
         {/* Heading */}
         <div className="text-center mb-12">
           <h2 className="text-4xl font-bold">
-            Top <span className="text-red-600">Brands</span> We Offer
+            Top <span className="text-primary">Brands</span> We Offer
           </h2>
           <p className="text-gray-600 mt-3 text-lg">
             Trusted brands for long-lasting performance.

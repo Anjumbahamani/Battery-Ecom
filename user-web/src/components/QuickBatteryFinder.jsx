@@ -364,11 +364,11 @@ const QuickBatteryFinder = () => {
     <section className="bg-white py-10">
       <div className="w-full px-6">
 
-        <h2 className="text-2xl font-semibold text-gray-800 mb-4 border-b-2 border-red-500 pb-2">
+        <h2 className="text-2xl font-semibold text-navy mb-4 border-b-2 border-primary pb-2">
           QUICK BATTERY FINDER
         </h2>
 
-        <div className="w-full bg-red-600 py-6 px-6">
+        <div className="w-full bg-navy border-2 border-electricYellow py-6 px-6 rounded-xl shadow-lg">
           {loading ? (
             <p className="text-white text-sm animate-pulse">Loading filters...</p>
           ) : (
@@ -498,7 +498,7 @@ const QuickBatteryFinder = () => {
                   disabled={!canSearch || searching}
                   className={`px-6 py-2 text-sm font-semibold transition-colors ${
                     canSearch && !searching
-                      ? "bg-black text-white hover:bg-gray-800 cursor-pointer"
+                      ? "bg-primary text-white hover:bg-primaryDark cursor-pointer"
                       : "bg-gray-500 text-gray-300 cursor-not-allowed"
                   }`}
                 >
