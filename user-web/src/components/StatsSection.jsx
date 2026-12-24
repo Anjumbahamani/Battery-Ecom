@@ -125,7 +125,7 @@ const StatsSection = () => {
   }, [started]);
 
   return (
-    <section ref={sectionRef} className="relative w-full py-16 bg-black">
+    <section ref={sectionRef} className="relative w-full py-16 bg-navyDark">
       <div
         className="absolute inset-0 bg-cover bg-center opacity-40"
         style={{ backgroundImage: `url(/src/assets/hero1.webp)` }}
@@ -134,7 +134,7 @@ const StatsSection = () => {
         {stats.map((item, index) => (
           <div
             key={index}
-            className="border border-red-500 p-6 text-white relative group hover:bg-red-600 transition"
+            className="border border-primary/50 p-6 text-white rounded-lg relative group hover:bg-primary transition"
           >
             <div className="flex items-center gap-4">
               <div className="text-2xl">{item.icon}</div>
@@ -142,7 +142,7 @@ const StatsSection = () => {
                 <Counter target={item.value} started={started} />
               </h2>
             </div>
-            <div className="mt-4 bg-red-600 inline-block px-4 py-2 text-sm font-semibold">
+            <div className="mt-4 bg-primary inline-block px-4 py-2 text-sm font-semibold rounded">
               {item.label.toUpperCase()}
             </div>
           </div>

@@ -5,20 +5,55 @@
 
 
 
+:root {
+  --color-white: #FFFFFF;
+  --color-soft-grey: #F4F6F9;
+  --color-navy: #0B2545;
+  --color-orange: #FF6B00;
+  --color-orange-hover: #E05A00;
+  --color-yellow: #FFB703;
+  --color-emerald: #16A34A;
+  --color-charcoal: #334155;
+  --color-footer: #06162B;
+  --color-footer-text: #CBD5E1;
+  --color-border: #E2E8F0;
+  --color-whatsapp: #25D366;
+}
+
 body {
   font-family: 'Poppins', sans-serif;
+  color: var(--color-charcoal);
+  background: var(--color-white);
 }
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0D0D0D;
+  background: #06162B;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #E10600;
+  background: var(--color-orange);
   border-radius: 10px;
+}
+
+/* Keep legacy page utilities on the shared BatteriesBazaar palette. */
+.text-black { color: var(--color-navy); }
+.text-gray-800, .text-gray-700, .text-gray-600 { color: var(--color-charcoal); }
+.text-gray-300 { color: var(--color-footer-text); }
+.bg-gray-50, .bg-gray-100 { background-color: var(--color-soft-grey); }
+.border-gray-100, .border-gray-200, .border-gray-300 { border-color: var(--color-border); }
+.bg-red-500, .bg-red-600, .bg-red-700 { background-color: var(--color-orange); }
+.hover\:bg-red-600:hover, .hover\:bg-red-700:hover { background-color: var(--color-orange-hover); }
+.text-red-500, .text-red-600, .text-red-700 { color: var(--color-orange); }
+.border-red-500, .border-red-600 { border-color: var(--color-orange); }
+.bg-red-50 { background-color: #FFF3E8; }
+.hover\:text-red-600:hover { color: var(--color-orange-hover); }
+.focus\:ring-red-400:focus { --tw-ring-color: rgb(255 107 0 / 0.45); }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 2px;
 }
 
 
@@ -104,3 +139,18 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 } */
+
+
+/* Category icon cut-outs: detail colour always matches the circle background */
+@property --cut {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+.cat-circle {
+  --cut: #ffffff;
+  transition: background-color 300ms, border-color 300ms, --cut 300ms, transform 300ms ease-in-out;
+}
+.group:hover .cat-circle {
+  --cut: #ff6b00;
+}

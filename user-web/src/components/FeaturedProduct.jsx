@@ -187,7 +187,7 @@ const FeaturedProducts = () => {
         <div className="flex justify-between items-center mb-8">
           <h3 className="text-2xl md:text-3xl font-bold text-black">Featured Products</h3>
           <Link to="/product">
-            <button className="text-red-600 font-semibold hover:text-black transition">
+            <button className="text-primary font-semibold hover:text-navy transition">
               View All →
             </button>
           </Link>
@@ -201,18 +201,18 @@ const FeaturedProducts = () => {
               <div
                 key={product.id}
                 onClick={() => handleNavigate(product)}
-                className="cursor-pointer border border-gray-100 rounded-xl p-4 shadow-lg hover:shadow-xl transition duration-300 relative"
+                className="cursor-pointer border border-gray-100 rounded-xl p-4 shadow-lg hover:shadow-xl transition duration-300 relative flex flex-col"
               >
                 {/* Exchange Badge */}
                 {product.exchange_available && (
-                  <span className="absolute top-2 left-2 bg-green-500 text-white text-xs px-2 py-0.5 rounded-full font-semibold z-10">
+                  <span className="absolute top-2 left-2 bg-emerald text-white text-xs px-2 py-0.5 rounded-full font-semibold z-10">
                     Exchange
                   </span>
                 )}
 
                 {/* Combo Badge */}
                 {product.product_type === "combo" && (
-                  <span className="absolute top-2 right-2 bg-red-600 text-white text-xs px-2 py-0.5 rounded-full font-semibold z-10">
+                  <span className="absolute top-2 right-2 bg-primary text-white text-xs px-2 py-0.5 rounded-full font-semibold z-10">
                     Combo
                   </span>
                 )}
@@ -235,7 +235,7 @@ const FeaturedProducts = () => {
                 />
 
                 <h4 className="mt-4 font-semibold text-black line-clamp-2">{product.name}</h4>
-                <p className="mt-2 text-lg font-bold text-red-600">₹{product.price}</p>
+                <p className="mt-2 text-lg font-bold text-primary">₹{product.price}</p>
 
                 {/* Exchange discount */}
                 {product.exchange_available && (
@@ -244,12 +244,15 @@ const FeaturedProducts = () => {
                   </p>
                 )}
 
-                <button
-                  onClick={(e) => { e.stopPropagation(); handleAddToCart(product); }}
-                  className="mt-4 w-full bg-red-600 hover:bg-black text-white py-2 rounded-lg transition duration-300"
-                >
-                  Add to Cart
-                </button>
+                {/* mt-auto pins the button to the bottom so every card lines up */}
+                <div className="mt-auto pt-4">
+                  <button
+                    onClick={(e) => { e.stopPropagation(); handleAddToCart(product); }}
+                    className="w-full bg-primary hover:bg-primaryDark text-white py-2 rounded-lg transition duration-300"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
               </div>
             ))}
           </div>

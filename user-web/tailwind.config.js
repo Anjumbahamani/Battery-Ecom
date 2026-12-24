@@ -4,10 +4,16 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: "#D62828", // Logo Red
-        blackMain: "#000000", // Logo Black
-        softBg: "#F9F9F9", // Page background
-        borderLight: "#E5E5E5",
+        primary: "#FF6B00",
+        primaryDark: "#E05A00",
+        navy: "#0B2545",
+        navyDark: "#06162B",
+        charcoal: "#334155",
+        softBg: "#F4F6F9",
+        borderLight: "#E2E8F0",
+        electricYellow: "#FFB703",
+        emerald: "#16A34A",
+        blackMain: "#06162B",
       },
       animation: {
         scroll: "scroll 20s linear infinite",

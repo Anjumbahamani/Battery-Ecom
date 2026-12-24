@@ -9,7 +9,7 @@ function App() {
 
   return (
     <>
-    <div className="bg-dark min-h-screen text-lightText">
+    <div className="min-h-screen bg-softBg text-charcoal">
       <AppRoutes />
       </div>
     </>

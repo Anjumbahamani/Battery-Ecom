@@ -82,8 +82,8 @@
 // export default Navbar;
 import { useState, useEffect } from "react";
 import { ShoppingCart, User, Wrench, PackageCheck, ShieldCheck, Heart, Menu, X } from "lucide-react";
-import logo_battery from "../assets/logo_battery.jpeg";
 import { Link } from "react-router-dom";
+import logo from "../assets/batteriesbazaar-logo.png";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -102,56 +102,55 @@ useEffect(() => {
 }, []);
 
   return (
-    <div className="bg-white shadow-md sticky top-0 z-50">
+    <div className="bg-navy text-white border-b border-borderLight shadow-sm sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 lg:px-8">
 
        <div className="flex items-center justify-between h-16 sm:h-20 md:h-24">
 
           {/* 🔷 Logo */}
           <div>
-            <Link to="/">
-            <img
-              src={logo_battery}
-              alt="logo"
-               className="h-12 sm:h-16 md:h-20 object-contain hover:scale-105 transition"
-            />
+            <Link to="/" aria-label="Batteries Bazaar home">
+              <img src={logo} alt="Batteries Bazaar" className="h-9 sm:h-11 md:h-14 w-auto object-contain bg-white rounded-lg px-2 py-1 hover:scale-[1.02] transition" />
             </Link>
           </div>
 
           {/* 🔥 Highlight Boxes — desktop only */}
           <div className="hidden lg:flex items-center gap-4">
-            <div className="flex items-center gap-2 bg-red-50 border border-red-100 px-3 py-2 rounded-lg text-xs font-semibold hover:shadow transition">
-              <Wrench size={16} className="text-red-500" />
-              <span>Expert Services</span>
-            </div>
-            <div className="flex items-center gap-2 bg-green-50 border border-green-100 px-3 py-2 rounded-lg text-xs font-semibold hover:shadow transition">
-              <PackageCheck size={16} className="text-green-600" />
-              <span>Battery Exchange Offers</span>
-            </div>
-            <div className="flex items-center gap-2 bg-blue-50 border border-blue-100 px-3 py-2 rounded-lg text-xs font-semibold hover:shadow transition">
-              <ShieldCheck size={16} className="text-blue-500" />
-              <span>Easy EMI Available</span>
-            </div>
+            <a href="tel:+919483808080" aria-label="Call +91 9483808080" className="group relative overflow-hidden flex items-center gap-2 bg-white/10 border border-white/20 px-3 py-2 rounded-lg text-xs font-semibold cursor-pointer transition-all duration-300 ease-in-out hover:bg-primary hover:border-primary hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/30 active:translate-y-0">
+              <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 ease-in-out group-hover:translate-x-[400%]" />
+              <Wrench size={16} className="text-primary transition-all duration-300 group-hover:text-white group-hover:scale-125 group-hover:rotate-[-25deg]" />
+              <span className="relative">Expert Services</span>
+            </a>
+            <a href="tel:+919483808080" aria-label="Call +91 9483808080" className="group relative overflow-hidden flex items-center gap-2 bg-white/10 border border-white/20 px-3 py-2 rounded-lg text-xs font-semibold cursor-pointer transition-all duration-300 ease-in-out hover:bg-primary hover:border-primary hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/30 active:translate-y-0">
+              <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 ease-in-out group-hover:translate-x-[400%]" />
+              <PackageCheck size={16} className="text-green-600 transition-all duration-300 group-hover:text-white group-hover:scale-125 group-hover:-translate-y-0.5" />
+              <span className="relative">Battery Exchange Offers</span>
+            </a>
+            <a href="tel:+919483808080" aria-label="Call +91 9483808080" className="group relative overflow-hidden flex items-center gap-2 bg-white/10 border border-white/20 px-3 py-2 rounded-lg text-xs font-semibold cursor-pointer transition-all duration-300 ease-in-out hover:bg-primary hover:border-primary hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/30 active:translate-y-0">
+              <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 ease-in-out group-hover:translate-x-[400%]" />
+              <ShieldCheck size={16} className="text-blue-500 transition-all duration-300 group-hover:text-white group-hover:scale-125 group-hover:animate-pulse" />
+              <span className="relative">Easy EMI Available</span>
+            </a>
           </div>
 
           {/* 🧑 Icons + Hamburger */}
           <div className="flex items-center gap-3 sm:gap-5">
 
             <a href="/profile">
-              <User className="cursor-pointer text-gray-700 hover:text-red-500 hover:scale-110 transition" size={20} />
+              <User className="cursor-pointer text-white hover:text-electricYellow hover:scale-110 transition" size={20} />
             </a>
 
             <a href="/cart">
-              <ShoppingCart className="cursor-pointer text-gray-700 hover:text-red-500 hover:scale-110 transition" size={20} />
+              <ShoppingCart className="cursor-pointer text-white hover:text-electricYellow hover:scale-110 transition" size={20} />
             </a>
 
             <a href="/wishlist">
-              <Heart className="cursor-pointer text-gray-700 hover:text-red-500 hover:scale-110 transition" size={20} />
+              <Heart className="cursor-pointer text-white hover:text-electricYellow hover:scale-110 transition" size={20} />
             </a>
    {!isLoggedIn && (
             <a
               href="/login"
-              className="bg-red-500 text-white px-3 sm:px-4 py-1.5 rounded-md text-xs sm:text-sm font-semibold hover:bg-red-600 transition shadow whitespace-nowrap"
+              className="bg-primary text-white px-3 sm:px-4 py-1.5 rounded-md text-xs sm:text-sm font-semibold hover:bg-primaryDark transition shadow whitespace-nowrap"
             >
            
            
@@ -162,7 +161,7 @@ useEffect(() => {
             {/* Hamburger — visible below md */}
             <button
               onClick={() => setMenuOpen(!menuOpen)}
-              className="md:hidden text-gray-700 hover:text-red-500 transition"
+              className="md:hidden text-white hover:text-electricYellow transition"
               aria-label="Toggle menu"
             >
               {menuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -174,7 +173,7 @@ useEffect(() => {
 
       {/* 📱 Mobile Dropdown Menu */}
       {menuOpen && (
-        <div className="md:hidden bg-white border-t shadow-lg px-4 py-4 space-y-1">
+        <div className="md:hidden bg-navy border-t border-white/20 shadow-lg px-4 py-4 space-y-1">
 
           {/* Nav Links */}
           {[
@@ -187,7 +186,7 @@ useEffect(() => {
               key={link.href}
               href={link.href}
               onClick={() => setMenuOpen(false)}
-              className="block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-red-50 hover:text-red-600 transition"
+              className="block px-3 py-2.5 rounded-lg text-sm font-medium text-white hover:bg-white/10 hover:text-electricYellow transition"
             >
               {link.label}
             </a>
@@ -204,18 +203,18 @@ useEffect(() => {
 
           {/* Feature badges on mobile */}
           <div className="pt-3 mt-3 border-t grid grid-cols-3 gap-2">
-            <div className="flex flex-col items-center gap-1 bg-red-50 border border-red-100 px-2 py-2 rounded-lg text-xs font-semibold text-center">
+            <a href="tel:+919483808080" aria-label="Call +91 9483808080" className="flex flex-col items-center gap-1 bg-red-50 border border-red-100 px-2 py-2 rounded-lg text-xs font-semibold text-center">
               <Wrench size={15} className="text-red-500" />
-              <span>Expert Services</span>
-            </div>
-            <div className="flex flex-col items-center gap-1 bg-green-50 border border-green-100 px-2 py-2 rounded-lg text-xs font-semibold text-center">
+              <span className="relative">Expert Services</span>
+            </a>
+            <a href="tel:+919483808080" aria-label="Call +91 9483808080" className="flex flex-col items-center gap-1 bg-green-50 border border-green-100 px-2 py-2 rounded-lg text-xs font-semibold text-center">
               <PackageCheck size={15} className="text-green-600" />
               <span>Exchange Offers</span>
-            </div>
-            <div className="flex flex-col items-center gap-1 bg-blue-50 border border-blue-100 px-2 py-2 rounded-lg text-xs font-semibold text-center">
+            </a>
+            <a href="tel:+919483808080" aria-label="Call +91 9483808080" className="flex flex-col items-center gap-1 bg-blue-50 border border-blue-100 px-2 py-2 rounded-lg text-xs font-semibold text-center">
               <ShieldCheck size={15} className="text-blue-500" />
               <span>Easy EMI</span>
-            </div>
+            </a>
           </div>
 
         </div>

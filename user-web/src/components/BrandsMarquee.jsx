@@ -12,7 +12,7 @@ const BrandsMarquee = () => {
       <div className="max-w-7xl mx-auto px-6">
 
         {/* Title */}
-        <h2 className="text-xl font-semibold text-gray-800 border-b-2 border-red-500 pb-2 mb-6">
+        <h2 className="text-xl font-semibold text-navy border-b-2 border-primary pb-2 mb-6">
           SHOP FOR CAR BATTERIES BY MAKE
         </h2>
 

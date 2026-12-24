@@ -121,7 +121,7 @@ const HeroStats = () => {
               key={index}
               className="w-full bg-white rounded-xl p-6 text-center shadow-md hover:shadow-xl hover:scale-105 transition duration-300"
             >
-              <div className="text-red-600 text-3xl md:text-4xl font-bold">
+              <div className="text-primary text-3xl md:text-4xl font-bold">
                 <Counter target={item.value} started={started} />
               </div>
               <p className="text-gray-600 mt-2 text-sm md:text-base">

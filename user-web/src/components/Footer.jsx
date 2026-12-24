@@ -12,7 +12,7 @@ import {
 } from "react-icons/fa";
 const Footer = () => {
   return (
-    <footer className="bg-gray-900 text-gray-300 pt-14 pb-6">
+    <footer className="bg-navyDark text-gray-300 pt-14 pb-6">
 
       <div className="w-full px-6 md:px-12 lg:px-20">
 
@@ -74,17 +74,17 @@ const Footer = () => {
 
             <div className="space-y-3 text-sm">
               <p className="flex items-center gap-2">
-                <FaPhoneAlt className="text-red-500" />
+                <FaPhoneAlt className="text-primary" />
               +91 9483808080  /  9731140727
               </p>
 
               <p className="flex items-center gap-2">
-                <FaEnvelope className="text-red-500" />
+                <FaEnvelope className="text-primary" />
                  batteriesbazaar@gmail.com
               </p>
 
               <p className="flex items-start gap-2">
-                <FaMapMarkerAlt className="text-red-500 mt-1" />
+                <FaMapMarkerAlt className="text-primary mt-1" />
                Flat No 204 2nd Floor Safa Residency Veerbhadra Nagar Belagavi 590016.
               </p>
               {/* SOCIAL LINKS */}
